@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #fceaea;
+            overflow: hidden;
+        }
+
+        .bg-balloon {
+            position: absolute;
+            width: 50px;
+            height: 70px;
+            border-radius: 50% 50% 45% 45%;
+            background: rgba(255, 192, 203, 0.4);
+            animation: floatUp 10s linear infinite;
+            z-index: 0;
+        }
+
+        .bg-balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            width: 2px;
+            height: 25px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.8);
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-150px) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .greeting {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s ease-in-out;
+            z-index: 1;
+            text-align: center;
+            padding: 0 5vw;
+            box-sizing: border-box;
+        }
+
+        .banner {
+            position: absolute;
+            top: 10px;
+            width: 100%;
+            text-align: center;
+            font-size: 2rem;
+            color: #e63946;
+        }
+
+        .greeting h1 {
+            font-size: 2.2rem;
+            margin: 0;
+            color: #222;
+        }
+
+        .greeting h2 {
+            font-size: 3rem;
+            color: #d62828;
+            margin: 0;
+        }
+
+        .profile-pic {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #222;
+            margin: 15px 0;
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .info {
+            font-size: 1rem;
+            padding: 6px 15px;
+            border-radius: 30px;
+            background: #f08080;
+            color: #fff;
+            margin-top: 10px;
+        }
+
+        .name-tag {
+            margin-top: 8px;
+            background: #f08080;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            border-radius: 50% 50% 45% 45%;
+            box-shadow: inset -5px -5px 20px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .balloon:after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            width: 2px;
+            height: 20px;
+            background: #555;
+        }
+
+        .balloon1 { top: 15px; left: 15px; background: #ff6b6b; }
+        .balloon2 { top: 15px; right: 15px; background: #ffcc5c; }
+        .balloon3 { bottom: 15px; left: 15px; background: #4ecdc4; }
+        .balloon4 { bottom: 15px; right: 15px; background: #0c6dd4; }
+
+        .card-wrapper {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 400px;
+            height: 60%;
+            perspective: 1000px;
+            opacity: 0;
+            transition: top 1s ease, opacity 1s ease;
+            z-index: 2;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(194, 123, 123, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            backface-visibility: hidden;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .front {
+            background: #dbcb96;
+        }
+
+        .back {
+            background: #f99b9f;
+            transform: rotateY(180deg);
+            font-size: 1.2rem;
+            color: #9589bd;
+        }
+
+        .front h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #6c6565;
+        }
+
+        .front .message {
+            width: 90%;
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .cancel-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .show-card {
+            top: 50%;
+            opacity: 1;
+            transform: translate(-50%, -50%);
+        }
+
+        .hide-card {
+            top: 100% !important;
+            opacity: 0 !important;
+        }
+
+        @media (max-width: 500px) {
+            .greeting h1 { font-size: 2rem; }
+            .greeting h2 { font-size: 2.5rem; }
+            .profile-pic { width: 120px; height: 120px; }
+            .info, .name-tag { font-size: 0.9rem; }
+            .card-wrapper { height: 65%; }
+        }
+    </style>
+</head>
+<body>
+    <div id="bgBalloons"></div>
+
+    <!-- Greeting Page -->
+    <div class="greeting" id="greetingPage">
+        <div class="banner">🎉🎈🎉</div>
+        <h1>Happy</h1>
+        <h2>Birthday</h2>
+        <div class="profile-pic">
+            <img src="Birth.jpg" alt="Rupam's Birthday">
+        </div>
+        <div class="info">10 AUGUST 2003</div>
+        <div class="name-tag">😊 RUPAM </div>
+    </div>
+
+    <!-- Corner Balloons -->
+    <div class="balloon balloon1"></div>
+    <div class="balloon balloon2"></div>
+    <div class="balloon balloon3"></div>
+    <div class="balloon balloon4"></div>
+
+    <!-- Card Screen -->
+    <div class="card-wrapper" id="cardWrapper">
+        <div class="card" id="card">
+            <div class="card-face front">
+                <button class="cancel-btn" id="cancelBtn">×</button>
+                <h2>To ❤️RUPAM❤️</h2>
+                <div class="message">
+                    Wishing you all the happiness, love, and success in life.<br>
+                    Have a wonderful birthday! <br><br>
+                    <small><em>(Tap to flip)</em></small>
+                </div>
+            </div>
+            <div class="card-face back">
+                🎉 Happy birthday in advance 🎉<br><br>
+                Happy Birthday, bestie! You’re like Wi-Fi—keeping me connected and happy, cuter than cupcakes, wilder than a roller coaster, my partner in crime, my therapist without a degree, my forever sunshine, and as sweet and addictive as chocolate!<br><br>
+                💙💙  Friend 💙💙
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const greetingPage = document.getElementById('greetingPage');
+        const cardWrapper = document.getElementById('cardWrapper');
+        const card = document.getElementById('card');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const bgBalloons = document.getElementById('bgBalloons');
+
+        setTimeout(() => {
+            greetingPage.classList.add('hidden');
+            cardWrapper.classList.add('show-card');
+        }, 3000);
+
+        card.addEventListener('click', function () {
+            this.classList.toggle('flipped');
+        });
+
+        cancelBtn.addEventListener('click', function (event) {
+            event.stopPropagation();
+            cardWrapper.classList.remove('show-card');
+            cardWrapper.classList.add('hide-card');
+            setTimeout(() => {
+                card.classList.remove('flipped');
+                cardWrapper.classList.remove('hide-card');
+                greetingPage.classList.remove('hidden');
+            }, 1000);
+        });
+
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.classList.add('bg-balloon');
+            balloon.style.left = Math.random() * window.innerWidth + 'px';
+            balloon.style.background = `rgba(${Math.floor(Math.random() * 255)}, ${Math.floor(Math.random() * 255)}, ${Math.floor(Math.random() * 255)}, 0.3)`;
+            balloon.style.animationDuration = (8 + Math.random() * 5) + 's';
+            bgBalloons.appendChild(balloon);
+            setTimeout(() => { balloon.remove(); }, 10000);
+        }
+        setInterval(createBalloon, 800);
+    </script>
+</body>
+</html>

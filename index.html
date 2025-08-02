@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Click Me</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #ffe0e9;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      position: relative;
+      height: 100vh;
+      width: 100vw;
+    }
+    .center-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      text-align: center;
+    }
+    .button {
+      padding: 15px 30px;
+      background-color: #e63946;
+      color: white;
+      font-size: 1.5rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .button:hover {
+      background-color: #d62828;
+    }
+    .balloon {
+      position: absolute;
+      width: 40px;
+      height: 60px;
+      border-radius: 50% 50% 45% 45%;
+      background: rgba(255, 105, 180, 0.5);
+      z-index: 1;
+      animation: moveBalloon 6s linear forwards;
+    }
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      width: 2px;
+      height: 20px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+    @keyframes moveBalloon {
+      0% { opacity: 0.5; }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(360deg); }
+    }
+    p {
+      font-size: 1.2rem;
+      color: #333;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Thank You Sound -->
+  <audio id="thankYouSound">
+    <source src="https://assets.mixkit.co/sfx/download/mixkit-unlock-game-notification-253.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="center-content">
+    <p>HY buddy please click 🎉</p>
+    <button class="button" onclick="startMusicAndRedirect()">Hit Me</button>
+  </div>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    function createBalloon() {
+      const balloon = document.createElement('div');
+      balloon.classList.add('balloon');
+      
+      const side = Math.floor(Math.random() * 4);
+      let x = 0, y = 0;
+      
+      if(side === 0) { // top
+        x = Math.random() * window.innerWidth;
+        y = -60;
+      } else if(side === 1) { // bottom
+        x = Math.random() * window.innerWidth;
+        y = window.innerHeight + 60;
+      } else if(side === 2) { // left
+        x = -40;
+        y = Math.random() * window.innerHeight;
+      } else { // right
+        x = window.innerWidth + 40;
+        y = Math.random() * window.innerHeight;
+      }
+
+      balloon.style.left = x + "px";
+      balloon.style.top = y + "px";
+
+      balloon.style.background = `rgba(${Math.floor(Math.random()*255)}, ${Math.floor(Math.random()*255)}, ${Math.floor(Math.random()*255)}, 0.5)`;
+
+      const dx = (Math.random() * window.innerWidth - x) + "px";
+      const dy = (Math.random() * window.innerHeight - y) + "px";
+      balloon.style.setProperty("--dx", dx);
+      balloon.style.setProperty("--dy", dy);
+
+      document.body.appendChild(balloon);
+      setTimeout(() => balloon.remove(), 8000);
+    }
+
+    // Faster spawn rate
+    setInterval(createBalloon, 200);
+
+    function startMusicAndRedirect() {
+      const music = document.getElementById('bgMusic');
+      const thankYouSound = document.getElementById('thankYouSound');
+      music.play().catch(()=>{});
+      thankYouSound.play().catch(()=>{});
+      launchConfetti();
+      setTimeout(() => {
+        window.location.href = 'birthday.html';
+      }, 3000);
+    }
+
+    function launchConfetti() {
+      const duration = 2000;
+      const end = Date.now() + duration;
+      const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 3 };
+
+      function randomInRange(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      const interval = setInterval(() => {
+        const timeLeft = end - Date.now();
+        if (timeLeft <= 0) return clearInterval(interval);
+
+        const particleCount = 50 * (timeLeft / duration);
+        confetti(Object.assign({}, defaults, {
+          particleCount,
+          origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 }
+        }));
+        confetti(Object.assign({}, defaults, {
+          particleCount,
+          origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 }
+        }));
+      }, 250);
+    }
+  </script>
+
+</body>
+</html>
